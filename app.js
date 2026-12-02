@@ -11,7 +11,7 @@ app.use(express.json());
 // 병원 데이터
 const hospitals = [
   {
-    id: 1, name: "A병원", x: 219, y: 163, available: false,
+    id: 1, name: "A병원", x: 219, y: 163, available: true,
     distance: "1.8km", time: "6분",
     location: "중구", beds: 35, totalBeds: 50, doctors: 12,
     departments: ["응급의학과", "외상외과", "심장내과"]
