@@ -123,10 +123,10 @@ app.post("/api/hospitals/:id/reserve", (req, res) => {
   }
 
   // 병상 수 증가
-  hospital.beds += 1;
+  hospital.beds -= 1;
 
   // 전체 병상과 같아지면 이용 불가능 처리
-  if (hospital.beds >= hospital.totalBeds) {
+  if (hospital.beds == 0) {
     hospital.available = false;
   }
 
