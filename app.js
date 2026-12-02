@@ -19,7 +19,7 @@ const hospitals = [
   {
     id: 2, name: "B병원", x: 232, y: 62, available: false,
     distance: "2.4km", time: "9분",
-    location: "종로구", beds: 0, totalBeds: 42, doctors: 9,
+    location: "종로구", beds: 42, totalBeds: 42, doctors: 9,
     departments: ["응급의학과", "신경외과", "호흡기내과"]
   },
   {
@@ -55,7 +55,7 @@ const hospitals = [
   {
     id: 8, name: "H병원", x: 87, y: 141, available: true,
     distance: "6.8km", time: "24분",
-    location: "마포구", beds: 19, totalBeds: 40, doctors: 13,
+    location: "마포구", beds: 38, totalBeds: 40, doctors: 13,
     departments: ["응급의학과", "흉부외과", "심장내과"]
   },
   {
@@ -123,10 +123,10 @@ app.post("/api/hospitals/:id/reserve", (req, res) => {
   }
 
   // 병상 수 증가
-  hospital.beds -= 1;
+  hospital.beds += 1;
 
   // 전체 병상과 같아지면 이용 불가능 처리
-  if (hospital.beds == 0) {
+  if (hospital.beds >= hospital.totalBeds) {
     hospital.available = false;
   }
 
